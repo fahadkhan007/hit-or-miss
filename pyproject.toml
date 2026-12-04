@@ -1,0 +1,22 @@
+[project]
+name = "hit-or-miss"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "asyncpg>=0.32.0",
+    "fastapi[standard]>=0.165.0",
+    "openai>=3.63.0",
+    "pydantic-settings>=2.16.3",
+    "qdrant-client>=1.20.0",
+    "ruff>=0.17.6",
+    "sentence-transformers>=6.3.0",
+    "sqlmodel>=0.0.50",
+]
+
+[dependency-groups]
+dev = [
+    "datasets>=5.2.0",
+    "pytest>=9.2.0",
+]
