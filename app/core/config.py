@@ -10,9 +10,10 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     
     GROQ_API_KEY: str
-    GROQ_MODEL: str="openai/gpt-oss-20b"
+    GROQ_MODEL: str = "openai/gpt-oss-20b"
+    OPENAI_BASE_URL: str
     
-    
+    EXACT_CACHE: bool = True
     
     
     

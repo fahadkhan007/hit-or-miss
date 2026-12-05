@@ -9,6 +9,7 @@ dependencies = [
     "fastapi[standard]>=0.165.0",
     "openai>=3.63.0",
     "pydantic-settings>=2.16.3",
+    "pytest>=9.2.0",
     "qdrant-client>=1.20.0",
     "ruff>=0.17.6",
     "sentence-transformers>=6.3.0",
@@ -21,3 +22,8 @@ dev = [
     "datasets>=5.2.0",
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"

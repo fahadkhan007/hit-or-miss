@@ -1,4 +1,4 @@
-import app.models
+import app.models  # noqa: F401, I001
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlmodel import SQLModel
 
