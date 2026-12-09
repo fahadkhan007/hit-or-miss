@@ -13,7 +13,8 @@ class Settings(BaseSettings):
     GROQ_MODEL: str = "openai/gpt-oss-20b"
     OPENAI_BASE_URL: str
     
-    EXACT_CACHE: bool = True
+    SIMILARITY_THREASHOLD_SCORE: float
+    USE_EXACT_CACHE: bool = True
     
     
     

@@ -7,11 +7,10 @@ from sqlmodel import Field, SQLModel
 
 Mode = Literal["plain", "checked"]
 Outcome = Literal["hit", "rejected", "miss"]
-FailedCheck = Literal["numbers", "entities", "negation", "intent"]
-
+FailedCheck = Literal["numbers", "qualifiers", "entities", "negation", "intent"]
 class RequestLog(SQLModel, table=True):
     id: Annotated[UUID, Field(default_factory=lambda: uuid4(), primary_key=True)] 
-    prompt: str
+    prompt: str = Field(min_length=1)
     mode: str = Field(default="checked", sa_type=String(20))
     outcome: str = Field(sa_type=String(20))
     similarity: float | None = None

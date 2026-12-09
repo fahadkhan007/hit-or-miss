@@ -883,6 +883,7 @@ dependencies = [
     { name = "pytest" },
     { name = "qdrant-client" },
     { name = "ruff" },
+    { name = "scalar-fastapi" },
     { name = "sentence-transformers" },
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "sqlmodel" },
@@ -903,6 +904,7 @@ requires-dist = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "qdrant-client", specifier = ">=1.20.0" },
     { name = "ruff", specifier = ">=0.17.6" },
+    { name = "scalar-fastapi", specifier = ">=1.13.2" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.1.9" },
     { name = "sqlmodel", specifier = ">=0.0.50" },
@@ -2852,6 +2854,20 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/8e/3f/73ccf82579412b4a71c4ca673f10b5f1f888d7cf5af7fe24f27d30307be4/safetensors-0.8.0-cp310-abi3-win32.whl", hash = "sha256:2ddf52eac562eda224f99acfa7889d02968c1fd59a5b011ae7d8137c37e9c02d", size = 342401, upload-time = "2026-06-09T07:52:28.895Z" },
     { url = "https://files.pythonhosted.org/packages/1b/6d/3fba214c1e5e0f69991677ec3bc17023f0421776975e1de0c682dca475e2/safetensors-0.8.0-cp310-abi3-win_amd64.whl", hash = "sha256:096ec1a98435df7beb08853bb5aa9081a84f23d0adc67ed1a0a10550f608373f", size = 355540, upload-time = "2026-06-09T07:52:27.832Z" },
     { url = "https://files.pythonhosted.org/packages/8d/fc/7eedc3510d97878876e32774eebbeb61c43f148a96e915c84229a3e967aa/safetensors-0.8.0-cp310-abi3-win_arm64.whl", hash = "sha256:f7838e5135a406ad3e02efdcb8cf2e5397d368b0154537c4fec682dbc544d452", size = 340500, upload-time = "2026-06-09T07:52:26.745Z" },
+]
+
+[[package]]
+name = "scalar-fastapi"
+version = "1.13.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fastapi" },
+    { name = "pydantic" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/00/2f/a91f9b35478b04e4ea93e094448d6eac541752a52d2a7074795175603f5e/scalar_fastapi-1.13.2.tar.gz", hash = "sha256:4d8c5d252496131f0d49924ec486b64367f03f2d00dc3e870d931a8f62955d8a", size = 12811, upload-time = "2026-12-04T13:06:37.254Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cc/bc/f636167253d3891614ff6d534b973db8b9da0a4f762db7ac360396a4de67/scalar_fastapi-1.13.2-py3-none-any.whl", hash = "sha256:ee0c918b729f4025235648a300385fa9034a61d495ccf2d17c5a2cd35f0f5500", size = 9256, upload-time = "2026-12-04T13:06:36.18Z" },
 ]
 
 [[package]]

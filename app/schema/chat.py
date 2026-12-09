@@ -1,26 +1,11 @@
-from typing import Literal
-
 from pydantic import BaseModel, Field
 
 from app.models.request_log import FailedCheck, Mode, Outcome
 
 
-class ChatMessage(BaseModel):
-    role: Literal["system", "user", "assistant"]
-    content: str = Field(min_length=1)
-
-
 class ChatRequest(BaseModel):
-    messages: list[ChatMessage] = Field(min_length=1)
+    prompt: str = Field(min_length=1, max_length=2000)
     mode: Mode = "checked"
-
-    @property
-    def prompt(self) -> str:
-        """The last user message, which is what the cache keys on."""
-        for m in reversed(self.messages):
-            if m.role == "user":
-                return m.content
-        raise ValueError("no user message found")
 
 
 class ChatMeta(BaseModel):

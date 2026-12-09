@@ -1,13 +1,12 @@
 from dataclasses import dataclass
-from typing import cast
 
 from openai import AsyncOpenAI
-from openai.types.chat import ChatCompletionMessageParam
 
 from app.core.config import settings
-from app.schema.chat import ChatMessage
 
-client=AsyncOpenAI(
+SYSTEM_PROMPT = "You are a helpful support assistant. Answer concisely."
+
+client = AsyncOpenAI(
     api_key=settings.GROQ_API_KEY,
     base_url=settings.OPENAI_BASE_URL,
 )
@@ -17,20 +16,17 @@ client=AsyncOpenAI(
 class LLMResult:
     answer: str
     tokens: int
-    
-    
-async def complete(messages: list[ChatMessage]) -> LLMResult:
-    params=cast(
-        list[ChatCompletionMessageParam],
-        [m.model_dump() for m in messages]
-    )
+
+
+async def complete(prompt: str) -> LLMResult:
     res = await client.chat.completions.create(
         model=settings.GROQ_MODEL,
-        messages=params,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt},
+        ],
     )
-    
     return LLMResult(
         answer=res.choices[0].message.content or "",
-        tokens=res.usage.total_tokens if res.usage else 0
+        tokens=res.usage.total_tokens if res.usage else 0,
     )
-    

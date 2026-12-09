@@ -1,5 +1,7 @@
 from pydantic import BaseModel
 
+from app.models.request_log import FailedCheck
+
 
 class CachePayload(BaseModel):
     """What is stored with each Qdrant point."""
@@ -20,4 +22,4 @@ class CacheCandidate(BaseModel):
 
 class CheckResult(BaseModel):
     passed: bool
-    failed_check: str | None = None
+    failed_check: FailedCheck | None = None
