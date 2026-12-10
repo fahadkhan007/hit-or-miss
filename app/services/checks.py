@@ -78,5 +78,5 @@ def run_checks(new: str, cached: str, enabled: set[str] | None = None) -> CheckR
         if enabled is not None and name not in enabled:
             continue
         if not fn(new, cached):
-            return CheckResult(passed=False, failed_check=name)
+            return CheckResult(passed=False, failed_check=name) # type: ignore
     return CheckResult(passed=True)
